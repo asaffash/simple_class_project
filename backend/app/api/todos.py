@@ -34,6 +34,12 @@ def create_todo():
     db.session.commit()
     return jsonify(todo.to_dict()), 201
 
+@bp.get("/count")
+def get_todos_count():
+    """GET /api/todos/count -> 200, total count of todos."""
+    count = db.session.scalar(db.select(db.func.count()).select_from(Todo))
+    return jsonify({"count": count}), 200
+
 
 @bp.patch("/<int:todo_id>")
 def update_todo(todo_id):
